@@ -1,0 +1,13 @@
+{
+  "config_sha256": "b80df2fd1cf8948a84801be92b505a61486092e3be9d63bc5e6e75d4e4d3e71e",
+  "dtbs": {
+    "msm8917-sec-j2y18lte-mea-open-r00.dtb": "1734f7cd660cb1131b1f48f43116a2649d197488b8353ef8dcc6cf59671d16a4",
+    "msm8917-sec-j2y18lte-mea-open-r01.dtb": "cb3374d54b5c2d20fd5d1c658880edf8d5714f11f9dbf98ed3a06555cc8d3f63",
+    "msm8917-sec-j2y18lte-mea-open-r02.dtb": "867a63d9b7fed3d585d1673d72052939d6fa396b431cb2aa052e6f984bd26730",
+    "msm8917-sec-j2y18lte-mea-open-r03.dtb": "6e7e9752fab559f2b6fff63d4da1ade0246951cb1e3ff28b5caca16c5c4209f6",
+    "msm8917-sec-j2y18lte-mea-open-r04.dtb": "42b54725403dba63f95055fbda85cd676bcec1bdcc3e4f434195151d4054b1a8"
+  },
+  "image_sha256": "89801c02dbd814dba0d4829afadc42c9f918880f08b2adf29a21f0f7945cee50",
+  "module_symvers_sha256": "fa76faa08b3b6b5123c2cc4bca902bfb23d94a899d68f65fdb50d432f0f8a346",
+  "normalized_image_sha256": "f3e0b606f36483d644a43f7936ad6f7f67c5ee49bde237de65f6fa90f8e020a6"
+}

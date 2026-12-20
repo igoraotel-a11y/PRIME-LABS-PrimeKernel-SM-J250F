@@ -1,0 +1,87 @@
+--- a/drivers/kernelsu/extension/umount_paths.c
++++ b/drivers/kernelsu/extension/umount_paths.c
+@@ -147,31 +147,13 @@
+     char *output_buf;
+     size_t output_size, offset = 0;
+     bool using_vmalloc = false;
+-    int mount_count = 0;
+-    int ret = 0;
+-
+-#define EXT_UMOUNT_MAX_SIZE (2 * 1024 * 1024)
+-#define EXT_UMOUNT_DEFAULT_SIZE (64 * 1024)
+-
+-    if (!cmd)
+-        return -EINVAL;
+-    if (cmd->buf_size > 1024 * 1024)
+-        return -EINVAL;
+-
+-    output_size = cmd->buf_size ? cmd->buf_size : 4096;
+-    if (!cmd->arg || output_size == 0)
+-        return -EINVAL;
+-
+-    down_read(&mount_list_lock);
+-    list_for_each_entry (entry, &mount_list, list)
+-        mount_count++;
+-    up_read(&mount_list_lock);
+-
+-    output_size = 1024 + mount_count * 200;
+-    if (output_size < EXT_UMOUNT_DEFAULT_SIZE)
+-        output_size = EXT_UMOUNT_DEFAULT_SIZE;
+-    if (output_size > EXT_UMOUNT_MAX_SIZE)
+-        output_size = EXT_UMOUNT_MAX_SIZE;
++    int written, ret = 0;
++
++    if (!cmd || !cmd->arg || cmd->arg > ULONG_MAX || !cmd->buf_size)
++        return -EINVAL;
++    output_size = cmd->buf_size;
++    if (output_size > 1024 * 1024)
++        return -EINVAL;
+ 
+     output_buf = kzalloc(output_size, GFP_KERNEL | __GFP_NOWARN);
+     if (!output_buf) {
+@@ -181,20 +163,18 @@
+     if (!output_buf)
+         return -ENOMEM;
+ 
+-    offset += snprintf(output_buf + offset, output_size - offset,
+-                       "Mount Point\tFlags\n");
+-    offset += snprintf(output_buf + offset, output_size - offset,
+-                       "----------\t-----\n");
++    written = snprintf(output_buf, output_size, "Mount Point\tFlags\n----------\t-----\n");
++    if (written < 0 || (size_t)written >= output_size) {
++        ret = -ENOSPC;
++        goto out;
++    }
++    offset = written;
+ 
+     down_read(&mount_list_lock);
+     list_for_each_entry (entry, &mount_list, list) {
+-        int written = snprintf(output_buf + offset, output_size - offset,
+-                               "%s\t%u\n", entry->umountable, entry->flags);
+-        if (written < 0) {
+-            ret = -EFAULT;
+-            break;
+-        }
+-        if (written >= (int)(output_size - offset)) {
++        written = snprintf(output_buf + offset, output_size - offset,
++                           "%s\t%u\n", entry->umountable, entry->flags);
++        if (written < 0 || (size_t)written >= output_size - offset) {
+             ret = -ENOSPC;
+             break;
+         }
+@@ -202,11 +182,10 @@
+     }
+     up_read(&mount_list_lock);
+ 
+-    if (ret == 0) {
+-        if (copy_to_user((void __user *)(unsigned long)cmd->arg, output_buf, offset))
+-            ret = -EFAULT;
+-    }
+-
++    /* Copy the terminator too, and never write beyond the declared buffer. */
++    if (!ret && copy_to_user((void __user *)(unsigned long)cmd->arg, output_buf, offset + 1))
++        ret = -EFAULT;
++out:
+     if (using_vmalloc)
+         vfree(output_buf);
+     else

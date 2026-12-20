@@ -1,0 +1,6 @@
+b80df2fd1cf8948a84801be92b505a61486092e3be9d63bc5e6e75d4e4d3e71e  arch/arm/configs/prime_j2y18lte_defconfig
+482dc4f1bfc4e372a1dabe40a683f1d62049e028b976722ce44865f9794b7cd7  prime/patches/01-import-sukisu-nova.patch
+575ea0cee9f0c129dfc19f8e368d9376aef2f36adcd3d56f01897e6a7df9d5a0  prime/patches/02-armv7-linux318-port.patch
+3165e9b5732bb7ddbdcf0b5e67d4fb5beaf16d9143008379a3da15fa9f14cde0  prime/patches/03-enforce-ksu-domain.patch
+0b76ba88c286c5199517890ce3e12405a8313e4087987a322954bd6887ed5119  prime/patches/04-bound-umount-list.patch
+de8888855b6dd6c17f0624b1713ff46aefd4ff1aec1a736db534cf5f3c91b01f  prime/patches/05-remove-sm5703-debug-sweep.patch

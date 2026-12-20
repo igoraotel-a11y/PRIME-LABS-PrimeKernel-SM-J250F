@@ -1,0 +1,60 @@
+--- a/drivers/battery/sm5703_fuelgauge.c
++++ b/drivers/battery/sm5703_fuelgauge.c
+@@ -622,47 +622,6 @@
+ 	fuelgauge->info.is_FG_initialised = 1;
+ 
+ 	return true;
+-}
+-
+-static void sm5703_fg_test_read(struct i2c_client *client)
+-{
+-	char str[512] = {0,};
+-	int i = 0;
+-
+-	/*Battery Table*/
+-
+-	for (i = 0xAC; i <= 0xCF; i++) {
+-		sprintf(str+strlen(str), "%02X=%04x, ", i, sm5703_fg_i2c_read_word(client, i));
+-	}
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x01,
+-		sm5703_fg_i2c_read_word(client, 0x01));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x06,
+-		sm5703_fg_i2c_read_word(client, 0x06));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x10,
+-		sm5703_fg_i2c_read_word(client, 0x10));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x13,
+-		sm5703_fg_i2c_read_word(client, 0x13));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x28,
+-		sm5703_fg_i2c_read_word(client, 0x28));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x80,
+-		sm5703_fg_i2c_read_word(client, 0x80));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x85,
+-		sm5703_fg_i2c_read_word(client, 0x85));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x86,
+-		sm5703_fg_i2c_read_word(client, 0x86));
+-
+-	sprintf(str+strlen(str), "%02X=%04x, ", 0x87,
+-		sm5703_fg_i2c_read_word(client, 0x87));
+-
+-	pr_info("%s: %s\n", __func__, str);
+ }
+ 
+ void fg_abnormal_reset_check(struct i2c_client *client)
+@@ -910,9 +869,6 @@
+ 
+ 	dev_info(&client->dev, "%s: read = 0x%x, (raw)soc = %d\n", __func__, ret, soc);
+ 	fuelgauge->info.batt_soc = soc;
+-
+-	/* temp for SM5703 FG debug */
+-	sm5703_fg_test_read(client);
+ 
+ 	/* for low temp power off test */
+ 	if (fuelgauge->info.volt_alert_flag && (fuelgauge->info.temperature < -100)) {
